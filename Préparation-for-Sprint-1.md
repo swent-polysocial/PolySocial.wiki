@@ -7,9 +7,9 @@
 
 ## 2. Git Conventions & Conflict Protocol
 - **Branch naming**:
-  - Features: `feature/<issue-number>-<short-description>`
-  - Fixes: `bugfix/<issue-number>-<short-description>`
-- **Merge conflicts**: If a branch conflicts with `main`, the author rebases/merges `main` locally, resolves conflicts, and pings the author of the conflicting commit before pushing.
+  - Features: `feature/<short-description>`
+  - Fixes: `fix/<issue-number>-<short-description>`
+- **Merge conflicts**: If a branch conflicts with `main`, the author rebases `main` locally, resolves conflicts, and pings the author of the conflicting commit before pushing.
 
 ## 3. Scrum Ceremonies
 - **Stand-ups**: Every [Day, e.g., Tuesday & Thursday] at [Time, e.g., 10:15 AM] at [Location, e.g., INM building / Discord].
