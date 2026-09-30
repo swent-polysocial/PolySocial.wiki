@@ -25,6 +25,12 @@
 | Sprint 1 | [Nom 1] | [Nom 2] |
 | Sprint 2 | [Nom 3] | [Nom 4] |
 | Sprint 3 | [Nom 5] | [Nom 6] |
+| Sprint 4 | [Nom 1] | [Nom 2] |
+| Sprint 5 | [Nom 3] | [Nom 4] |
+| Sprint 6 | [Nom 5] | [Nom 6] |
+| Sprint 7 | [Nom 1] | [Nom 2] |
+| Sprint 8 | [Nom 3] | [Nom 4] |
+| Sprint 9 | [Nom 5] | [Nom 6] |
 
 ## Risk Planning & API Evaluation
 
