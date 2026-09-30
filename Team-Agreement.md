@@ -46,7 +46,6 @@ This section assesses technical and external dependencies, their impact, and our
 |---|---|---|---|---|---|
 | **Google Maps SDK** | Very High (Google SLA) | Free tier ($200 credit/mo), risk if unbounded requests occur | Matches map visualization needs | Moderate (API key setup, Compose integration, emulator mocks) | **Proceed**: Use API key restrictions, cache queries, and mock map state in automated tests. |
 | **Nominatim / OpenStreetMap** | High, but rate limits apply (1 req/sec max) | Free (Open Source) | Sufficient for reverse geocoding & search | Easy (REST/HTTP + OkHttp/JSON parser) | **Proceed**: Must provide a custom `User-Agent`. Mock all responses in CI. |
-| **Tequila / EPFL Login** | High (EPFL internal) | Free (academic) | Exact fit if restricted to EPFL community | Hard (custom OAuth2/Tequila redirect protocols, local token storage) | **Proceed with caution**: Fallback to Firebase Auth (Google / Email) if integration delays Sprint 1 goals. |
 | **Firestore & Firebase Auth** | High (Google Cloud) | Free tier (Spark plan) adequate for project scope | Native fit for MVVM realtime data & user state | Easy (Firebase Android SDK + Jetpack Compose) | **Proceed**: Set up strict security rules early; ensure offline persistence is enabled. |
 
 ---
