@@ -1,8 +1,8 @@
 # Team Process Agreement - Sprint 1
 
 ## 1. Code Review & PR Standards
-- **Review checklist**: Every PR must satisfy the review criteria (passing tests with actual assertions, bounded diff, error handling, MVVM respect, and author attribution).
-- **Approval rule**: At least 1 (or 2) peer approvals required before merging to `main`.
+- **Review checklist**: Every PR must satisfy the review criteria (passing tests with actual assertions, bounded diff, error handling, MVVM respect, and author attribution, the CI must be green, no coverage downgrade, at least 80% of branch coverage for branch coverage, 65% for path coverage).
+- **Approval rule**: At least 1 peer approvals required before merging to `main`.
 - **Author's role**: The author never merges their own PR without explicit approval.
 
 ## 2. Git Conventions & Conflict Protocol
