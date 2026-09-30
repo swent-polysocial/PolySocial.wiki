@@ -9,7 +9,7 @@
 <li><strong>CI is green</strong>: build, lint and all tests pass.</li>
 <li><strong>Tests with real assertions</strong>: new logic comes with tests that actually assert behaviour (no empty or assertion-free tests).</li>
 <li><strong>Coverage</strong>: at least <strong>80% line coverage</strong> and <strong>65% branch coverage</strong> on new code, as reported by JaCoCo/SonarCloud in CI. Overall project coverage must not decrease.</li>
-<li><strong>Bounded diff</strong>: at most <strong>~1000 changed lines</strong>, excluding generated files, resources and test fixtures. Larger work is split into several PRs.</li>
+<li><strong>Bounded diff</strong>: at most <strong>~400 changed lines</strong>, excluding generated files, resources and test fixtures. Larger work is split into several PRs.</li>
 <li><strong>Error handling</strong>: failures (network, Firestore, permissions, invalid input) are handled and surfaced in the UI state, not swallowed.</li>
 <li><strong>MVVM respected</strong>: no business logic or data access in composables; UI talks to ViewModels, ViewModels talk to repositories.</li>
 <li><strong>Author attribution</strong>: the PR has an assignee, and commits written with someone else include a <code>Co-authored-by:</code> trailer.</li>
