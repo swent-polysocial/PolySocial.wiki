@@ -25,7 +25,7 @@ Every PR must satisfy **all** of the following before it can be merged:
  
 ### Branch protection
 - `main` is protected: no direct pushes, PR + approval + green CI required.
-- PRs are merged with **squash merge** to keep `main` history linear.
+- PRs are merged with **rebase merge** to keep `main` history linear.
 ### Branch naming
 All branches reference the issue they close:
  
