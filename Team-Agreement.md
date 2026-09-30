@@ -16,10 +16,10 @@
 - **Format**: 3 questions (What did you do? What will you do? Any blockers?).
 - **Sprint Review**: With coaches every Friday from 9:00 AM to 10:30 AM.
 - **Sprint Retrospective**: After the review, from 10:30 AM to 11:00 AM.
-- **Sprint Planing**: After retrospective, from 11:00 AM to 12:00 AM.
+- **Sprint Planning**: After retrospective, from 11:00 AM to 12:00 AM.
 
 ## 4. Time Budget & Availability
-- **Weekly commitment**: ~8–10h per member per week.
+- **Weekly commitment**: ~15–17h per member per week.
 - **Exceptions**: Notify the team on the group chat at least 48h in advance in case of exam prep or personal leaves.
 
 ## 5. Role Rotation Plan
