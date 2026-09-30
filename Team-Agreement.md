@@ -1,4 +1,4 @@
-# Team Process Agreement - Sprint 1
+# Team Process Agreement
 
 ## 1. Code Review & PR Standards
 - **Review checklist**: Every PR must satisfy the review criteria (passing tests with actual assertions, bounded diff, error handling, MVVM respect, and author attribution, the CI must be green, no coverage downgrade, at least 80% of branch coverage for branch coverage, 65% for path coverage).
@@ -12,8 +12,11 @@
 - **Merge conflicts**: If a branch conflicts with `main`, the author rebases `main` locally, resolves conflicts, and pings the author of the conflicting commit before pushing.
 
 ## 3. Scrum Ceremonies
-- **Stand-ups**: Every [Day, e.g., Tuesday & Thursday] at [Time, e.g., 10:15 AM] at [Location, e.g., INM building / Discord].
+- **Stand-ups**: Every Wednesday from 11:00 AM to 11:15 AM at top of BC.
 - **Format**: 3 questions (What did you do? What will you do? Any blockers?).
+- **Sprint Review**: With coaches every Friday from 9:00 AM to 10:30 AM.
+- **Sprint Retrospective**: After the review, from 10:30 AM to 11:00 AM.
+- **Sprint Planing**: After retrospective, from 11:00 AM to 12:00 AM.
 
 ## 4. Time Budget & Availability
 - **Weekly commitment**: ~8–10h per member per week.
