@@ -25,9 +25,9 @@
 ## 5. Role Rotation Plan
 | Sprint | Scrum Master (SM) | Product Owner (PO) |
 |---|---|---|
-| Sprint 1 | [Konstatinos] | [Ayoub] |
-| Sprint 2 | [Mohamed] | [Lucas] |
-| Sprint 3 | [Mehdi] | [Franciszek] |
+| Sprint 1 | Konstatinos | Ayoub |
+| Sprint 2 | Mohamed | Lucas |
+| Sprint 3 | Mehdi | Franciszek |
 | Sprint 4 | [Nom 1] | [Nom 2] |
 | Sprint 5 | [Nom 3] | [Nom 4] |
 | Sprint 6 | [Nom 5] | [Nom 6] |
