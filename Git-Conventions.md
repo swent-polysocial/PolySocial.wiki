@@ -1,6 +1,6 @@
 ## Branch protection
 - `main` is protected: no direct pushes, PR + approval + green CI required.
-- PRs are merged with **rebase merge** to keep `main` history linear.
+- PRs are merged with **rebase merge** to keep `main` history linear while preserving each PR's individual commits (the course assesses our Git history), so every commit should be small and meaningful on its own.
 
 ## Branch naming
 All branches reference the issue they close:
@@ -12,6 +12,8 @@ All branches reference the issue they close:
 | Refactor | `refactor/<issue-number>-<short-description>` | `refactor/61-repo-layer` |
 | Tests | `test/<issue-number>-<short-description>` | `test/63-matching-tests` |
 | Chore / CI / docs | `chore/<issue-number>-<short-description>` | `chore/12-ci-cache` |
+
+**Exception: documentation-only changes** (Markdown docs such as `AGENTS.md` or the README, with no change to code, build files, configuration, workflows, or Security Rules) do not need an issue. Name the branch `chore/<short-description>` (for example `chore/update-agents-md`) and write "No linked issue (docs-only)" in the PR description. They still need a PR and a teammate's approval.
 
 ## Commit messages
 We follow [Conventional Commits](https://www.conventionalcommits.org/): `feat: …`, `fix: …`, `test: …`, `refactor: …`, `chore: …`, `docs: …`.
