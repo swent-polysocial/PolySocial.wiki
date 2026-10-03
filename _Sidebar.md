@@ -9,6 +9,10 @@
 5. [Tooling](Tooling)
 6. [Roles & Rotation](Roles-and-Rotation)
 
+**Architecture**
+
+- [Architecture Diagram](Architecture-Diagram)
+
 **Planning**
 
 - [Risk Planning & API Evaluation](Risk-Planning-and-API-Evaluation)
