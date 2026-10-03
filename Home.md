@@ -11,10 +11,10 @@ How the team works. This is a living document: update the relevant page whenever
 5. [Tooling](Tooling): where things live, estimation
 6. [Roles & Rotation](Roles-and-Rotation): Scrum Master and Product Owner responsibilities, rotation plan
 
-## Architecture
+## [Architecture](Architecture-Diagram)
 
 - [Architecture Diagram](Architecture-Diagram): layers, navigation, feature slices, data model, Security Rules and open design questions
 
-## Planning
+## [Planning](Risk-Planning-and-API-Evaluation)
 
 - [Risk Planning & API Evaluation](Risk-Planning-and-API-Evaluation): API evaluation matrix, key technical risks and mitigations
