@@ -1,0 +1,3 @@
+- **Weekly commitment**: ~15–17h per member per week.
+- **Exceptions**: notify the team on the group chat at least **48h in advance** in case of exam prep or personal leave, and hand over any in-progress task.
+- **Communication**: the group chat is the main channel. Messages are answered within **24h** on working days.

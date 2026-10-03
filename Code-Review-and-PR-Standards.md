@@ -1,0 +1,19 @@
+## Review checklist
+Every PR must satisfy **all** of the following before it can be merged:
+
+- **CI is green**: build, lint and all tests pass.
+- **Tests with real assertions**: new logic comes with tests that actually assert behaviour (no empty or assertion-free tests).
+- **Coverage**: at least **80% line coverage** and **65% branch coverage** on new code, as reported by JaCoCo/SonarCloud in CI. Overall project coverage must not decrease.
+- **Bounded diff**: at most **~1000 changed lines**, excluding generated files, resources and test fixtures. Larger work is split into several PRs.
+- **Error handling**: failures (network, Firestore, permissions, invalid input) are handled and surfaced in the UI state, not swallowed.
+- **MVVM respected**: no business logic or data access in composables; UI talks to ViewModels, ViewModels talk to repositories.
+- **Author attribution**: the PR has an assignee, and commits written with someone else include a `Co-authored-by:` trailer.
+- **No live network calls in tests** (see Risk 3 in [Risk Planning & API Evaluation](Risk-Planning-and-API-Evaluation)).
+
+## Approval rule
+- At least **1 peer approval** is required before merging to `main`.
+- If new commits are pushed after approval, the reviewer must **re-approve**.
+
+## Author's role
+- The author never merges their own PR without explicit approval from the reviewer.
+- The author responds to review comments within **24h** on working days.
