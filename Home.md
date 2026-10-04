@@ -13,7 +13,7 @@ How the team works. This is a living document: update the relevant page whenever
 
 ## [Architecture](Architecture-Diagram)
 
-- [Architecture Diagram](Architecture-Diagram): layers, navigation, feature slices, data model, Security Rules and open design questions
+- [Architecture Diagram](Architecture-Diagram): layers, navigation, feature slices, data model, Security Rules and design decisions
 
 ## [Planning](Risk-Planning-and-API-Evaluation)
 
