@@ -3,7 +3,7 @@ Sprints last one week, from Friday to Friday.
 | Ceremony | When | Where | Length |
 |---|---|---|---|
 | Stand-up | Wednesday, 11:00–11:15 | Top of BC | 15 min |
-| Sprint Review (with coaches) | Friday, 9:00–10:30 | TODO | 90 min |
+| Sprint Review (with coaches) | Friday, 9:00–10:30 | CO 017 | 90 min |
 | Sprint Retrospective | Friday, 10:30–11:00 | TODO | 30 min |
 | Sprint Planning | Friday, 11:00–12:00 | TODO | 60 min |
 
