@@ -29,10 +29,10 @@ Delivery deadline: **16 October 2026, 08:45 Europe/Zurich**. [Delivery checklist
 | Code and CI | [Repository](https://github.com/swent-polysocial/PolySocial); [successful main run 38818145817, attempt 2](https://github.com/swent-polysocial/PolySocial/actions/runs/38818145817/attempts/2), commit `2bf445fa4b5e85afd62e3ccf1b6f0ef3acdd8172`. Checks, builds, unit tests, both instrumented-test shards and Sonar analysis passed. This run publishes the M1 APK below. |
 | Coverage and end-to-end test | [SonarCloud main](https://sonarcloud.io/project/overview?id=swent-polysocial_PolySocial): quality gate OK; 99.6% line coverage and 89.2% branch coverage when checked. [M1 end-to-end test #199](https://github.com/swent-polysocial/PolySocial/pull/199) is merged and included in the successful baseline. |
 | APK | [Successful main workflow run, attempt 2](https://github.com/swent-polysocial/PolySocial/actions/runs/38818145817/attempts/2) → [**polysocial-apk** download](https://github.com/swent-polysocial/PolySocial/actions/runs/38818145817/artifacts/12013751371). Sign in to GitHub, extract `app-debug.apk` and install on Android 9 or newer; uninstall any older CI build first because its signing key may differ. Artifact expires **23 October 2026, 01:12 Europe/Zurich**. APK signature and public Mapbox token configuration verified; phone installation/startup/navigation and native map rendering remain unverified ([#137](https://github.com/swent-polysocial/PolySocial/issues/137)). |
-| Release branch | **M1** is pending creation; it must point to the published APK run's exact commit, `2bf445fa4b5e85afd62e3ccf1b6f0ef3acdd8172`. |
+| M1 snapshot | Commit [`2bf445f`](https://github.com/swent-polysocial/PolySocial/tree/2bf445fa4b5e85afd62e3ccf1b6f0ef3acdd8172): `main` at delivery, the same commit as the APK run above. |
 | Scrum process documents | Sprint 2 stand-up, team retrospective and individual retrospectives in Steve require confirmation by their human owners. |
 
-The APK run is linked above. The release branch and remaining delivery checks still need completion before #138 can be closed. Project tools and the outstanding team-chat link are recorded on [Tooling](Tooling).
+The APK run and the M1 snapshot commit are linked above. The remaining delivery checks still need completion before #138 can be closed. Project tools and the outstanding team-chat link are recorded on [Tooling](Tooling).
 
 ## [Planning](Risk-Planning-and-API-Evaluation)
 
