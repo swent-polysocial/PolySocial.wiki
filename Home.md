@@ -23,7 +23,7 @@ Delivery deadline: **16 October 2026, 08:45 Europe/Zurich**. [Delivery checklist
 
 | Deliverable | Link and verified status on 16 October |
 |---|---|
-| Figma | [App Mockup, named version **M1**](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?version-id=2410718999360391777&node-id=123-467) (version-history snapshot for the milestone). The [live file](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?node-id=123-467) is publicly viewable. |
+| Figma | [App Mockup, named version **M1**](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?version-id=2410718999360391777&node-id=123-467) (version-history snapshot for the milestone). The [live file, page **M2**](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?node-id=123-467) is publicly viewable and is the M2 design. |
 | Architecture | [Architecture Diagram](Architecture-Diagram). Markdown, SVG and PNG match the repository's `main`; Sprint 2 update [#170](https://github.com/swent-polysocial/PolySocial/pull/170) is merged and [#139](https://github.com/swent-polysocial/PolySocial/issues/139) is closed. |
 | Product and Sprint 3 backlogs | [Scrum Board](https://github.com/orgs/swent-polysocial/projects/1). Final contents require confirmation by the human owners. |
 | Code and CI | [Repository](https://github.com/swent-polysocial/PolySocial); [successful main run 38818145817, attempt 2](https://github.com/swent-polysocial/PolySocial/actions/runs/38818145817/attempts/2), commit `2bf445fa4b5e85afd62e3ccf1b6f0ef3acdd8172`. Checks, builds, unit tests, both instrumented-test shards and Sonar analysis passed. This run publishes the M1 APK below. |

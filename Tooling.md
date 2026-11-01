@@ -4,7 +4,7 @@
 |---|---|
 | Repository | [swent-polysocial/PolySocial](https://github.com/swent-polysocial/PolySocial) |
 | Backlog & sprint board | [GitHub Project: Scrum Board](https://github.com/orgs/swent-polysocial/projects/1) (Product Backlog = draft items, Sprint tasks = issues) |
-| Designs | [Figma: App Mockup](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?node-id=123-467) |
+| Designs | [Figma: App Mockup, page M2](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?node-id=123-467) |
 | CI | [GitHub Actions](https://github.com/swent-polysocial/PolySocial/actions) and [SonarCloud](https://sonarcloud.io/project/overview?id=swent-polysocial_PolySocial) |
 | Group chat | Link not supplied yet; pending in [#138](https://github.com/swent-polysocial/PolySocial/issues/138). |
 
