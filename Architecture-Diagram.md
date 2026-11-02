@@ -1,7 +1,10 @@
-<!-- Contributors: OpenAI Codex (Google authentication architecture, Firebase-managed linking clarification and review cleanup for #106; preserved contributor acknowledgments during rebase). -->
+<!-- Contributors: Claude (Opus 5.5, Anthropic) drafted the groups, chat and public profile model, its rules, the co-organizer model and the deploy owner (#228); Franciszek Najda (decided and reviewed). -->
+<!-- Contributors: Claude Opus 5.5 (attendees schema, rules and capacity question, #121). -->
+<!-- Contributors: Claude (Opus 5.5, Anthropic) drafted the account deletion decision, its deletion/failure matrix and the related open questions (#201); Mohamed Khellaf (reviewed and revised). -->
+<!-- Contributors: OpenAI Codex (Google authentication architecture, Firebase-managed linking clarification and review cleanup for #106; preserved contributor acknowledgments during rebase); Claude (the shared UI parts, #251). -->
 <!-- Contributors: OpenAI Codex (removed obsolete Google collision UI, #107). -->
 <!-- Contributors: OpenAI Codex (Google entry routing for #107). -->
-<!-- Contributors: OpenAI Codex (Sprint 2 architecture, navigation, registration/reminder design and open questions, #139; documented Mapbox renderer/setup decisions and production/privacy open questions, #50); Claude (drafted this page and its diagrams from the README, the Scrum Board and the issue descriptions; association accounts without an EPFL email; Create Event design update, #44; ViewModel rule wording; Security Rules state after #35; the profile step's year question, #34; association badge from the profile, #45; synced the place-name and sign-in decisions with `CONTEXT.md`; association profiles and their rules, #126; association names, #128). -->
+<!-- Contributors: OpenAI Codex (Sprint 2 architecture, navigation, registration/reminder design and open questions, #139; documented Mapbox renderer/setup decisions and production/privacy open questions, #50); Claude (drafted this page and its diagrams from the README, the Scrum Board and the issue descriptions; association accounts without an EPFL email; Create Event design update, #44; ViewModel rule wording; Security Rules state after #35; the profile step's year question, #34; association badge from the profile, #45; synced the place-name and sign-in decisions with `CONTEXT.md`; association profiles and their rules, #126; association names, #128; open questions on shared association code, #125/#127, and their answers; the Create Event organizer row, #134; routing of association accounts, #127; the full name's limit, #143). -->
 
 How PolySocial is built, as we currently envision it. The page follows the [Android App Architecture guide](https://developer.android.com/topic/architecture/intro): a **UI layer** (Compose screens and ViewModels), a **domain layer** of pure Kotlin logic, and a **data layer** of repositories in front of Firebase, the map and geocoding services, and the device sensors.
 
@@ -87,11 +90,14 @@ flowchart TB
   privacy --> notice["Full dated notice<br/>#103"]:::s1
   profile --> logout["Confirm Log out<br/>#108, #109"]:::s1
   logout --> welcome["Welcome: empty back stack<br/>#74"]:::s1
+  attend -- "going, #244" --> findg["Find a group: ranked groups<br/>Join · Start a new group, #233"]:::pb
+  findg --> groupS["Group: members · Leave<br/>#234"]:::pb
+  groupS --> chat["Group chat<br/>#238"]:::pb
   profile -.-> friends["Friends · QR · matches"]:::pb
-  chats["Chats list · chat"]:::pb
+  chats["Chats list"]:::pb -.-> chat
 ```
 
-**Integration:** #112 replaces the Map detail placeholder with one shared screen and ViewModel class. Each entry tab registers its own event-ID route (the helper proposed in #157 is `Tab.eventDetailRoute`), so Events, Map and Create Event entry points return to their own tab stack without changing the selected tab. Unbuilt actions (Find a group, download data, attendance-based matching and account deletion) show a not-available Snackbar; they do not open unfinished screens. Privacy's full notice works offline. Logout must also cancel the previous account's reminders and avoid exposing its cached data to the next account (#109).
+**Integration:** #112 replaces the Map detail placeholder with one shared screen and ViewModel class. Each entry tab registers its own event-ID route (the helper proposed in #157 is `Tab.eventDetailRoute`), so Events, Map and Create Event entry points return to their own tab stack without changing the selected tab. Unbuilt actions (Find a group, download data, attendance-based matching and account deletion) show a not-available Snackbar; they do not open unfinished screens. Account deletion keeps it until #207 connects the agreed flow (decision 15). Privacy's full notice works offline. Logout and account deletion must also cancel the previous account's reminders (#109, #123); #198's `SessionGuard` keeps the cached data away from the next account (decision 15).
 
 
 Notes:
@@ -102,6 +108,8 @@ Notes:
 ## 3. Feature slices
 
 Each feature in the Sprint 2 scope, from screen to data source. The Sprint 1 foundation slices remain below; section 3.6 describes the planned Sprint 2 additions. The Product Backlog features are already drawn in the [overview](#1-architecture-overview), so they are described in text only.
+
+- **Shared UI parts (#251).** Form and banner pieces used by several screens live once in `ui/common` (`FormParts.kt`): `FieldLabel`, `OfflineBanner`, `ErrorBanner` and `PrimaryButton` (also the location picker's "Use this location"), next to `LoadingState`, `ErrorState` and `StateButton`. Reuse them instead of copying them into a screen.
 
 ### 3.1 Authentication and profile (Sprint 1)
 
@@ -165,7 +173,8 @@ flowchart TB
   createS["Create Event screen<br/>form · map-pin location"]:::s1 --> createVM["<b>CreateEventViewModel</b><br/>Editing · Saving · Created · Failed"]:::s1
   createVM --> valid["Event validation<br/><i>domain</i>"]:::s1
   createVM --> ev["<b>EventRepository</b><br/>createEvent"]:::s1
-  createVM -. "association name, #134" .-> assoc["<b>AssociationRepository</b><br/>getAssociation, #126"]:::s1
+  createVM -- "organizer row: own profile, #134" --> prof
+  createVM -- "organizer row: association name, #134" --> assoc["<b>AssociationRepository</b><br/>getAssociation, #126"]:::s1
   ev -- "creator's badge" --> prof["<b>UserProfileRepository</b>"]:::s1
   createVM --> picker["Location picker ViewModel<br/>pin · explicit search, #111"]:::s1
   picker --> geo["<b>Geocoding service</b><br/>explicit place search"]:::s1
@@ -179,18 +188,39 @@ flowchart TB
 - **Event model (#45).** `id`, `title` (at most 80 characters), `description` (may be blank, at most 5000), `category` (Study, Sports, Culture, Party or Other; an unknown stored category reads as Other), `location` (lat/lng), `startTime`, `endTime` (nullable, after `startTime`), `capacity` (nullable, at least 2), `isPrivate`, `createdBy`, `organizerIds`, `allowedUids` and `isAssociationEvent`. `createdBy` is always the authenticated UID and is always in `organizerIds` and `allowedUids`. At creation the repository makes the creator the only organizer and allowed reader and sets `isAssociationEvent` from the creator's profile, ignoring the form's values. The Security Rules enforce this again (#47). An end time earlier than the start time on the form means the next day.
 - **Create Event access (#46).** **Anyone can create an event** and becomes its **organizer**. An event can have one or several student organizers (`organizerIds`). Only a verified association (`accountType == "association"` and `isAssociationVerified`) publishes under its name: its events get `isAssociationEvent` and show a verified badge. An unverified association account can't create events or add members until it's verified, so the form has no access-denied state. Address search appears in the Figma task (#44), but the Sprint 1 build task only requires a map pin (#46), so the pin-and-search picker is in Sprint 2 (#111). Geocoding stays with the approved Nominatim service and its usage policy; choosing Mapbox for map rendering does not add a geocoding API.
 - **Create Event screen (#44, #46).** The form follows the Figma (section 04): a date with a start time and an **optional** end time, which tells check-in and "Find my group" when the event is over. An end time earlier than the start time means the next day, shown as "+1 day" under the end field (Figma "Create event · overnight"). Inline errors cover a missing title, a title over 80 characters, a description over 5000, a past date, an end time equal to the start time, a missing location and a capacity below 2, and the *Create* button stays disabled while they remain. Offline, `EventRepository.createEvent` returns `NetworkError` without starting a write (Firestore would queue it and never fail), and the ViewModel shows the error with *Try again*, keeping the form. If location access is denied, the location picker still works with search and the map pin.
+- **Organizer row (#134).** The top of the Create Event and Edit event form shows who organizes the event. `CreateEventViewModel` reads it once at opening: the signed-in user's profile (`UserProfileRepository`), then, only for a verified association, its `associations/{uid}` (`AssociationRepository`, #126). A verified association sees its initials, "Organized by <name>" and the Verified badge (Figma "Create event · association"); everyone else, and any failed read, sees "Organized by you", and the form never waits for the row.
 
-### 3.4 Groups, matching and chat (Product Backlog)
+### 3.4 Groups, matching and chat (Sprint 4, decided in #228)
 
-- **Matching starts on the client.** Following the risk plan, matching starts as a simple deterministic heuristic in a pure Kotlin module and runs on the client. Group creation and joining go through a **Firestore transaction**, so two students can't take the last spot at the same time. We revisit a Cloud Function only if fairness or cheating becomes a problem. The module would move unchanged, and only the caller would change.
-- **Real-time screens.** The matches list (#28) and chat (#25) use Firestore snapshot listeners exposed as `Flow`.
-- **Chat type.** Each group gets a group chat. A one-to-one chat is simply a two-member group, so there is one chat model and one set of rules.
-- **Moderation-ready.** Messages carry `senderId` and `createdAt`, and the rules are written per operation, so report/block and rate limiting can be added later without a rule rewrite.
+```mermaid
+flowchart TB
+  classDef pb fill:#dbe4ff,stroke:#364fc7,color:#000
+  classDef ext fill:#fff3bf,stroke:#e67700,color:#000
+
+  find["Find a group · group card<br/>#233, #244"]:::pb --> findVM["<b>Find a group ViewModel</b><br/>Loading · Groups · Joined · Full<br/>Offline · Error"]:::pb
+  findVM --> match["<b>Matching engine</b><br/><i>domain</i>, pure Kotlin, #231"]:::pb
+  findVM --> groups["<b>GroupRepository</b><br/>observeGroups · observeMyGroup<br/>createGroup · joinGroup · leaveGroup, #232"]:::pb
+  findVM --> pub["<b>PublicProfileRepository</b><br/>one or several by UID, #229"]:::pb
+  chat["Group chat<br/>#238"]:::pb --> chatVM["<b>Chat ViewModel</b>"]:::pb --> msgs["<b>MessageRepository</b><br/>observe · send, #237"]:::pb
+  groups --> fs[("Firestore<br/>events/{e}/groups · groupMembers")]:::ext
+  pub --> fs2[("Firestore<br/>publicProfiles")]:::ext
+  msgs --> fs3[("Firestore<br/>events/{e}/groups/{g}/messages")]:::ext
+```
+
+- **Groups live under their event:** `events/{eventId}/groups/{groupId}`, like the registrations (#121), so the rules reuse the event's readability from the path. A group has a fixed `capacity` of **4** (a product decision, not set by the organizer; stored so it can change without a migration), `memberUids` (1 to `capacity` UIDs, the creator first), `createdBy` and a server-set `createdAt`. A student's own groups, across events, are a collection-group query on `memberUids array-contains <their UID>`.
+- **Joining and leaving touch only your own UID.** Join adds the student's UID to `memberUids`, leave removes it, and the last member to leave deletes the group. The rules check `memberUids.size() <= capacity`, so the capacity needs no counter, and the client's **transaction** makes sure two students can't take the last place at the same time.
+- **One group per student per event:** the marker `events/{eventId}/groupMembers/{uid}` holds the student's `groupId`. It is created and deleted in the same transaction as the `memberUids` change, and the rules tie the two together with `getAfter`. Android transactions can't run queries, so the marker is how the transaction knows the student is already in a group.
+- **Who can join:** a student who can read the event. Requiring "I'm going" first is decided (#228) and built by #244, which also decides whether the rules check it. Associations never reach groups, messages or public profiles.
+- **Matching starts on the client.** The engine (#231) is a deterministic heuristic in a pure Kotlin module: given the student (section, year, interests) and the event's groups with their members' public profiles, it returns the open groups ranked, full groups left out, ties broken by a stable key. We revisit a Cloud Function only if fairness or cheating becomes a problem; the module would move unchanged.
+- **Public profiles (#229):** `publicProfiles/{uid}` holds `displayName`, `section`, `year` and `interests` (codes from #230's fixed list of about ten), never the email. It is written in the same transaction as `users/{uid}`. Public or private visibility of further fields comes later.
+- **Chat (#237, #238):** each group has `messages` (`senderId`, `text` of 1 to 1000 characters, server-set `createdAt`). Only members read and send, each sender writes only their own messages, and nobody edits or deletes one yet. Sending is **refused offline** with Try again, like `createEvent`, rather than queued. A one-to-one chat is a two-member group, so there is one chat model and one set of rules.
+- **Real-time screens.** Groups, my group and messages are Firestore snapshot listeners exposed as `Flow`, usable from the cache offline.
+- **Moderation-ready.** The rules are written per operation and messages carry `senderId` and `createdAt`, so report/block and rate limiting can be added later without a rule rewrite.
 
 ### 3.5 At the venue and social features (Product Backlog)
 
 - **Check-in (#22).** A one-off location check against the venue during the event window. A QR code at the entrance is the indoor fallback. Only checked-in members can upload to the album (README).
-- **Find my group (#20).** Locations are shared **only with the group and only during the event** (README). Each member's position lives in `groups/{groupId}/locations/{uid}`. It is written only during the event window, readable only by group members, and deleted when the event ends. There is no location history.
+- **Find my group (#20).** Locations are shared **only with the group and only during the event** (README). Each member's position lives in `events/{eventId}/groups/{groupId}/locations/{uid}`. It is written only during the event window, readable only by group members, and deleted when the event ends. There is no location history.
 - **Album.** Photos are compressed and resized on the device, then stored in Cloud Storage. A Firestore document holds each photo's metadata. Storage Security Rules enforce size and type limits and check-in membership. Thumbnails are cached.
 - **Reminders (#21, #36).** WorkManager schedules them when the student registers, so they fire offline and survive reboots. The notification permission (Android 13+) is requested at that moment.
 - **QR codes (#17, #22).** Scanned with CameraX + ML Kit barcode scanning. Payloads are typed strings such as `polysocial://checkin/{eventId}/{token}` and `polysocial://friend/{uid}`, validated by a pure parser.
@@ -205,9 +235,9 @@ This is the design to build against, not a claim that every component is already
 | Pin and place search (#111) | Create Event → picker ViewModel; confirm coordinates and place name | Geocoding service interface and fake; reuse `LocationService` for optional centering and the isolated Mapbox renderer | Nominatim is the approved search provider: submitted searches only, custom User-Agent, caching and at most 1 request/second. Failed/offline search retains the pin; denied location opens on Lausanne. |
 | Event detail (#112) | Shared detail ViewModel, category styles, local date/time and one-off distance | `EventRepository.getEvent(id)` is a live `Flow`, decoded by hand with `eventFromFirestore` | Existing event read rules; deleted or unreadable is not found, network errors offer Retry, cached content remains visible offline. Optional `locationName` describes the chosen event venue, not a location history. |
 | Filtering (#114, #115) | `EventFilter` + pure `filterEvents(events, filter, userLocation)`; Events / Map ViewModels | Filter already loaded `getUpcomingPublicEvents` results | No new Firestore query or index. Case/accent-insensitive title search; categories OR, criteria AND; clock-injected date range [start, end); missing location ignores the distance criterion. |
-| Attendance (#121, #122) | Detail: register/cancel; pure capacity checks coordinated by its ViewModel | `RegistrationRepository.register(eventId)`, `cancel(eventId)`, `observeMyRegistrations()`; Firestore implementation + fake | Planned `events/{eventId}/attendees/{uid}`. Register is idempotent; full events are refused atomically; offline writes fail instead of queuing. Schema and capacity enforcement still need the confirmation below. |
+| Attendance (#121, #122) | Detail: register/cancel; pure capacity checks coordinated by its ViewModel | `RegistrationRepository.register(eventId)`, `cancel(eventId)`, `observeMyRegistrations()`; Firestore implementation + fake | `events/{eventId}/attendees/{uid}` (`uid`, `registeredAt`); own registrations through a collection-group query on `uid`. Register and cancel are idempotent; offline writes fail instead of queuing. Refusing full events needs the capacity decision below. |
 | Reminder (#120, #123) | Registered student's explicit opt-in; pure start minus 1 hour calculation | `ReminderScheduler` interface + fake; WorkManager only in its implementation | Unique work per event on the device, no new Firestore collection or FCM. No scheduling once the reminder time has passed; denial restores Off. Off/cancel/logout removes work; notification taps open shared detail. |
-| Privacy / logout (#103, #108, #109) | Profile entry, dated offline notice and unbuilt-action Snackbar; logout confirmation | Notice requires no new data access; logout uses `AuthRepository.logOut()` | Notice describes only collected data and actual access. Export, attendance-based matching and in-app deletion remain unavailable; the private manual-deletion contact must be confirmed. Logout/cache isolation needs the #109 team's decision. |
+| Privacy / logout (#103, #108, #109) | Profile entry, dated offline notice and unbuilt-action Snackbar; logout confirmation | Notice requires no new data access; logout uses `AuthRepository.logOut()` | Notice describes only collected data and actual access. Export and attendance-based matching remain unavailable, and in-app deletion until #207 (policy: decision 15). The private manual-deletion contact, also the associations' deletion route, must be confirmed. Cache isolation on any UID change follows #198 (decision 15). |
 
 **Sprint Planning decisions** recorded in [#141](https://github.com/swent-polysocial/PolySocial/pull/141): only the creator is an organizer until Public profiles provides a way to find co-organizers; reminders are opt-in, not automatic; association screens move to Sprint 3; an eventual Cancel event deletes it rather than introducing a cancellation status; every unbuilt action reports its availability. This document records the design without changing Authentication or Security Rules.
 
@@ -266,7 +296,7 @@ sequenceDiagram
   end
 ```
 
-### 4.3 App start routing (#32, #74)
+### 4.3 App start routing (#32, #74, #127)
 
 ```mermaid
 flowchart TD
@@ -280,10 +310,15 @@ flowchart TD
   main["Main app, Events tab"]:::s1
   create -- "saved" --> main
   create -- "Back: sign out" --> welcome
-  q3 -- yes --> main
+  q3 -- yes --> q4{"Association an admin<br/>hasn't verified?"}
+  q4 -- no --> main
+  q4 -- yes --> pending["Pending association app, #127<br/>Events · Map · Organization"]:::s1
+  pending -- "Log out" --> welcome
   q3 -- "load failed" --> err["Couldn't load your profile<br/>+ Retry, never a blank screen"]:::s1
   err -- "Retry" --> load
 ```
+
+- **Association accounts (#127).** The account type decides, never the email. An association an admin hasn't verified yet opens its own app in the pending state (Figma section 02): the review steps on Events, a closed Map and its details on Organization. A verified association opens the main app (with its own Events tab, #132) until #140 gives it its own tabs in the same `AssociationShell`. The admin's verification (#135) takes effect at the next app start.
 
 ### 4.4 Map: public events and distances (#49–#51)
 
@@ -308,7 +343,7 @@ sequenceDiagram
   App-->>S: preview card
 ```
 
-### 4.5 Find a group (Product Backlog, proposal)
+### 4.5 Find a group (#231–#233, decided in #228)
 
 ```mermaid
 %%{init: {"sequence": {"mirrorActors": false, "actorMargin": 30, "width": 135, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14}}}%%
@@ -316,17 +351,27 @@ sequenceDiagram
   autonumber
   actor S as Student
   participant App as Event detail
-  participant MR as MatchRepository
-  participant ME as Matching engine
   participant GR as GroupRepository
+  participant PR as PublicProfileRepository
+  participant ME as Matching engine
   S->>App: taps Find a group
-  App->>MR: load requests
-  App->>ME: propose(me, candidates)
-  ME-->>App: ranked proposals
-  App-->>S: shows proposals
-  S->>App: accepts one
-  App->>GR: join (transaction)
-  App-->>S: group + group chat
+  App->>GR: observeGroups(eventId)
+  App->>PR: members' public profiles
+  App->>ME: rank(me, groups)
+  ME-->>App: open groups, best fit first
+  App-->>S: groups and why each fits
+  alt joins a group
+    S->>App: Join
+    App->>GR: joinGroup (transaction: marker + memberUids)
+  else starts one
+    S->>App: Start a new group
+    App->>GR: createGroup (transaction)
+  end
+  alt full, already in a group, offline or error
+    App-->>S: the reason, with a way out
+  else done
+    App-->>S: group card on the detail
+  end
 ```
 
 ## 5. Data model
@@ -342,12 +387,13 @@ flowchart LR
   users["users/{uid}<br/>private"]:::s1
   pub["publicProfiles/{uid}<br/>visible to others"]:::pb
   events["events/{eventId}"]:::s1
-  reg["events/{eventId}/attendees/{uid}<br/>planned #121"]:::s1
+  reg["events/{eventId}/attendees/{uid}<br/>#121"]:::s1
   reminders["Device reminder state<br/>WorkManager, #123"]:::s1
   photos["photos"]:::pb
-  groups["groups/{groupId}"]:::pb
-  sub["members · messages<br/>check-ins"]:::pb
-  mreq["matchRequests"]:::pb
+  groups["events/{eventId}/groups/{groupId}<br/>#232"]:::pb
+  marker["events/{eventId}/groupMembers/{uid}<br/>one group per event, #232"]:::pb
+  sub["messages #237 · locations<br/>check-ins"]:::pb
+  mreq["matchRequests<br/>undecided"]:::pb
   friends["friendships"]:::pb
   storage[("Cloud Storage<br/>photo files")]:::ext
 
@@ -358,7 +404,10 @@ flowchart LR
   events --> photos
   photos -.-> storage
   events --> groups
+  events --> marker
+  marker -. "groupId" .-> groups
   groups --> sub
+  pub -. "members' profiles<br/>for matching" .-> groups
   users --> mreq
   users --> friends
 ```
@@ -367,15 +416,18 @@ flowchart LR
 
 | Collection | Key fields | Status |
 |---|---|---|
-| `users/{uid}` | `uid`, `email`, `displayName`, `section`, `year`, `createdAt`, `accountType`, `isAssociationVerified` | 🟩 #34, #45 |
+| `users/{uid}` | `uid`, `email`, `displayName` (at most 50, #143), `section`, `year`, `createdAt`, `accountType`, `isAssociationVerified` | 🟩 #34, #45 |
 | `events/{eventId}` | `title`, `description`, `category`, `location`, `locationName?` (#112), `startTime`, `endTime?`, `capacity?`, `isPrivate`, `createdBy`, `organizerIds`, `allowedUids`, `isAssociationEvent` | 🟩 #45 |
 | `associations/{uid}` | `name` (1–60), `type` (`ASSOCIATION`, `COMMISSION`, `CLUB`, `EPFL_UNIT`), `about` (1–1000), `website?` (`https://`, at most 200), `createdAt`. Document ID = the association account's UID | 🟩 #126 |
-| `publicProfiles/{uid}` | `username`, `displayName`, `section`, `year`, `interests` (always visible), `visibility` (public or private), `bio` | 🟦 new issue |
-| `events/{eventId}/attendees/{uid}` | student document ID and registration metadata (exact schema to confirm) | 🟩 S2 #121; no separate top-level registrations collection |
+| `publicProfiles/{uid}` | `displayName`, `section`, `year`, `interests` (codes from #230's fixed list), always visible; never the email. Written in the same transaction as `users/{uid}`. `username`, `visibility` (public or private) and `bio` come later | 🟦 S4 #229, #230 |
+| `events/{eventId}/attendees/{uid}` | student UID as document ID; `uid` (same UID, for the collection-group query) and server-set `registeredAt` | 🟩 S2 #121; no separate top-level registrations collection |
 | Device reminder state | event ID, title and start time for a local notification; unique work, opt-in | 🟩 S2 #123; no Firestore collection |
-| `matchRequests/{id}` | `eventId`, `fromUid`, `toUid`, `status` | 🟦 #26, #27 |
-| `groups/{groupId}` + `members`, `messages`, `checkIns` | `eventId`, `capacity` · `senderId`, `text`, `createdAt` · `method` (gps or qr). A one-to-one chat is a two-member group | 🟦 #14, #22, #25 |
-| `groups/{groupId}/locations/{uid}` | position, `updatedAt`. Only during the event, deleted after | 🟦 #20 |
+| `matchRequests/{id}` | `eventId`, `fromUid`, `toUid`, `status` | ⬜ not used by Find a group, where students join open groups directly (#228); revisit with #26, #27 |
+| `events/{eventId}/groups/{groupId}` | `capacity` (4), `memberUids` (1 to `capacity`, creator first), `createdBy`, server-set `createdAt` | 🟦 S4 #232 |
+| `events/{eventId}/groupMembers/{uid}` | `groupId`: the student's group for this event, written in the same transaction as `memberUids` | 🟦 S4 #232 |
+| `events/{eventId}/groups/{groupId}/messages/{id}` | `senderId`, `text` (1–1000), server-set `createdAt`. A one-to-one chat is a two-member group | 🟦 S4 #237 |
+| `events/{eventId}/groups/{groupId}/checkIns/{uid}` | `method` (gps or qr), `checkedInAt` | 🟦 #22 |
+| `events/{eventId}/groups/{groupId}/locations/{uid}` | position, `updatedAt`. Only during the event, deleted after | 🟦 #20 |
 | `friendships/{id}` | `uidA`, `uidB`, `status` | 🟦 #16 |
 | `events/{id}/photos/{photoId}` | `storagePath`, `uploaderId`, `createdAt`. The file itself is in Cloud Storage. | 🟦 album |
 
@@ -383,20 +435,22 @@ flowchart LR
 
 ## 6. Security Rules
 
-Rules live in `firebase/firestore/firestore.rules` and are tested against the Firebase Local Emulator Suite. **Main today** allows each account's own `users/{uid}` (#35), an association's own `associations/{uid}` and students' reads of verified ones (#126), plus public/private and own-association event reads (#52). Event writes and every subcollection, including attendees, remain denied until their reviewed rules land. The rows below describe the planned policy as well as the current reads; this documentation does not grant access.
+Rules live in `firebase/firestore/firestore.rules` and are tested against the Firebase Local Emulator Suite. **Main today** allows each account's own `users/{uid}` (#35), an association's own `associations/{uid}` and students' reads of verified ones (#126), plus public/private and own-association event reads (#52). Event writes (#47) and attendees (#121) have their rules; every other subcollection remains denied until its reviewed rules land. The rows below describe the planned policy as well as the current reads; this documentation does not grant access.
 
 | Collection | Read | Create | Update / delete | Issue | Status |
 |---|---|---|---|---|---|
 | *every rule* | requires `isEpflUser()`: signed in, `email_verified == true`, email ends with `@epfl.ch` | | | #33 | 🟩 S1 |
 | *association branch* | a verified association (`email_verified == true`, `accountType == "association"`, `isAssociationVerified` set by an admin), **only** on its own association, members and events. Added with its first use, after #35 removed the catch-all rule | | | #47 | 🟩 S1 |
-| `users/{uid}` | own document only | own document only | own document only | #35 | 🟩 S1 |
+| `users/{uid}` | own document only | own document only; `displayName`, when present, a string of at most 50 characters on create and update (#143) | own document only | #35, #143 | 🟩 S1, S3 |
 | | **Exceptions to *every rule*:** any account with a verified email reaches its own `users/{uid}`, but never sets `isAssociationVerified` (create or update), and can't change `uid` (which must match the document ID) or `accountType` after creation. An association account also reaches its own `associations/{uid}` (next row), pending or verified. That is all an unverified association can reach | | | #35, #126 | 🟩 S1, S3 |
 | `associations/{uid}` | its owner (an association account, pending or verified); EPFL students only once an admin has verified it (a denied read looks missing); never another association; no list | owner only, once, exactly the fields above with `createdAt` = server time | owner only; `createdAt` fixed, and `name` and `type` fixed once verified; delete by an admin only | #126 | 🟩 S3 |
 | `events/{id}`, public | any EPFL user | any EPFL user or verified association, `createdBy == auth.uid` and in `organizerIds`. `isAssociationEvent` only for a verified association | organizers only | #47, #52 | 🟩 S1 |
 | `events/{id}`, private | `auth.uid in allowedUids` (organizers, members, approved match requesters) | as above | organizers only | #52, #23 | 🟩 S1 |
-| `events/{eventId}/attendees/{uid}` | own attendance; attendee list only for the event's organizers | verified EPFL student, own UID, readable event; no association registration | student deletes only own document; no writes to another student's attendance | #121 | 🟩 S2 planned; currently denied |
-| `publicProfiles/{uid}` | any EPFL user. Fields beyond the public set only for public profiles or approved connections | owner only | owner only | new issue | 🟦 PB |
-| `groups/**`, `messages` | group members only | members, rate-limit ready | sender only | #25 | 🟦 PB |
+| `events/{eventId}/attendees/{uid}` | own attendance; attendee list only for the event's organizers | verified EPFL student, own UID, readable event that hasn't ended; no association registration | student deletes only own document, even once the event has ended or is gone; no writes to another student's attendance; nobody updates one | #121 | 🟩 in place (capacity not checked yet) |
+| `publicProfiles/{uid}` | any student; no association | owner only, only the fields above, no email | owner only; no delete except with the account | #229 | 🟦 S4 |
+| `events/{eventId}/groups/{groupId}` | a student who can read the event; a student lists their own groups across events (`memberUids array-contains` their UID) | a student who can read the event, with `memberUids == [own UID]`, `capacity == 4`, `createdBy` = own UID, server `createdAt`, and their `groupMembers` marker in the same write | update: only `memberUids` changes, by adding or removing the caller's own UID, `size() <= capacity`, with the marker created or deleted alongside (`getAfter`); delete: the last member leaving. No association access | #232 | 🟦 S4 |
+| `events/{eventId}/groupMembers/{uid}` | own document only | own UID, `groupId` of a group whose `memberUids` contain them after the write | delete own, when leaving that group; no update | #232 | 🟦 S4 |
+| `events/{eventId}/groups/{groupId}/messages/{id}` | group members only | members, `senderId` = own UID, `text` 1–1000, server `createdAt`; per operation, so rate limiting fits later | nobody yet (report/block later) | #237 | 🟦 S4 |
 | `matchRequests` | sender and recipient | sender | recipient responds | #26, #27 | 🟦 PB |
 | Storage `events/{id}/album/**` | event group members | checked-in members, size and type limits | uploader | album | 🟦 PB |
 
@@ -408,7 +462,7 @@ Every PR that changes rules follows the process in `AGENTS.md`: "Changes Securit
 
 - **Google sign-in (#106):** both entry buttons use Credential Manager through the auth repository. Invalid domains are rejected before Firebase account creation; Firebase validates the token and verified exact `@epfl.ch` identity before profile access. Firebase manages compatible account linking; the owner confirmed automatic linking for EPFL Google accounts through EPFL SSO. Use Firebase's returned UID without client-side linking or a dedicated collision flow.
 
-Decided by the team on 2026-10-03, with 13 and 14 revised on 2026-10-04 after review, and 5 and 11 revised on 2026-10-06. The issues are being updated to match.
+Decided by the team on 2026-10-03, with 13 and 14 revised on 2026-10-04 after review, and 5 and 11 revised on 2026-10-06; 15 added on 2026-10-28 (#201); 16 to 18 decided by the Sprint 4 PO on 2026-11-01 (#228). The issues are being updated to match.
 
 | # | Topic | Decision |
 |---|---|---|
@@ -418,7 +472,7 @@ Decided by the team on 2026-10-03, with 13 and 14 revised on 2026-10-04 after re
 | 4 | Private events | `allowedUids` access list, checked by the rules |
 | 5 | Create Event entry | "+" button on the Events and Map tabs. Afterwards, an "Event created" confirmation with *View event* and *Back to map*, as in the Figma (changed on 2026-10-06) |
 | 6 | Matching | On the device: a pure module plus a Firestore transaction. Cloud Functions only if fairness or cheating becomes a problem |
-| 7 | Find my group | `groups/{id}/locations/{uid}`, only during the event, members only, deleted afterwards |
+| 7 | Find my group | `events/{eventId}/groups/{groupId}/locations/{uid}`, only during the event, members only, deleted afterwards (path from decision 16) |
 | 8 | Reminders | Opt-in WorkManager reminder 1 h before the start; Android 13+ permission on first opt-in; Off, cancellation and logout remove unique work (#123) |
 | 9 | QR codes | CameraX + ML Kit. Typed `polysocial://checkin/…` and `polysocial://friend/…` payloads, pure parser |
 | 10 | Section-exclusive events | Deferred. Later `allowedSections` on events, checked in the rules |
@@ -426,16 +480,54 @@ Decided by the team on 2026-10-03, with 13 and 14 revised on 2026-10-04 after re
 | 12 | One-to-one chat | A two-member group (one chat model) |
 | 13 | Dependency injection | **Hilt** (changed after review). It is Android's recommended DI library, scales as repositories grow, and Hilt test modules swap in the fakes cleanly. The cost is some setup and slower builds |
 | 14 | Back button | At a non-home tab root, go to the Events tab. At the Events root, exit. This is Android's standard pattern (changed after review) |
+| 15 | Account deletion | Self-service for students, unverified accounts included; associations stay admin-assisted and the flow refuses them with the privacy contact. A callable Cloud Function `deleteAccount` (Functions v2, Node 22, `europe-west6`) requires a sign-in under 5 minutes old, then deletes `users/{uid}` and the Auth user with the Admin SDK; both steps are idempotent, so Retry completes a partial deletion. Events are kept unchanged (the UID is opaque; a missing profile shows "Deleted user"). No Security Rules change; deployed by hand on Blaze, expected within the free quotas. The client refuses offline, reauthenticates, then clears the cache and verification keys and opens Welcome. `SessionGuard` clears the cache on any UID change (#198); unverified accounts older than 7 days are deleted on a schedule (#149) (added on 2026-10-28, #201) |
+| 16 | Groups | `events/{eventId}/groups/{groupId}` with a fixed `capacity` of 4, `memberUids`, `createdBy`, `createdAt`; a `groupMembers/{uid}` marker per event keeps a student in one group. Joining and leaving change only the caller's own UID in one transaction, and the rules check the capacity. Find a group requires "I'm going" (#244). Chat messages under the group, refused offline. Interests from a fixed list. Associations get no access (added on 2026-11-01, #228) |
+| 17 | Co-organizers | Sprint 5 (#280): an organizer adds **students** as co-organizers, picked among the event's registered attendees (organizers can already list them), so no student directory is exposed; at most 5 organizers per event, the creator can't be removed, every organizer stays in `allowedUids`. Associations as co-organizers need new rules (an association finding another, reading an event it didn't create), so they are a team decision at Sprint 5 Planning (added on 2026-11-01, #228) |
+| 18 | Deploying rules, indexes and functions | Nothing deploys automatically. After a PR changing `firestore.rules`, `firestore.indexes.json` or `firebase/functions` merges, its author asks the deploy owner (Franciszek, who has access to the project) to deploy with `--only`, and notes it in the PR. #220's rules and #214's index were missing from production until 2026-10-29 (added on 2026-11-01, #228) |
 
 **Sprint 2 decisions:** sign-in is email/password and Google only, not Microsoft, which would need EPFL's admin to whitelist the app, while Google goes through EPFL's SSO (#106, #107, PR #197 review); events store the picked place's name as an optional `locationName` of at most 100 characters (rules #102, app #151; blank for older events); Nominatim remains the approved explicit-search geocoder; one shared detail screen replaces the Map placeholder, using each entry tab's event-ID route; co-organizers wait for Public profiles; associations move to Sprint 3; unbuilt actions show a Snackbar. Sources: #103, #106, #111, #112 and the Sprint Planning record #141.
 
-**Open questions** (add new ones here and in `CONTEXT.md`):
+**Account deletion matrix** (decision 15, #201). What a student's deletion does to each piece of data:
+
+| Data | On delete | Layer |
+|---|---|---|
+| Firebase Auth user | deleted (step 2) | function (Admin SDK) |
+| `users/{uid}` | deleted (step 1) | function (Admin SDK) |
+| `events/*` the user created or organizes | kept unchanged; co-organizers keep managing it, a sole organizer's event can't be edited any more; "Deleted user" where a profile lookup fails | none |
+| `allowedUids` entries on others' private events | kept (opaque UID, no personal data) | none |
+| attendees (#121), reminders (#123) | not built yet; their issues add cleanup to the function or the reminder worker | — |
+| Firestore disk cache | cleared after `Deleted` (`SessionCache.clear()`) | client |
+| `verification_timing` keys for the UID | cleared (`VerificationStore.clear(uid)`) | client |
+| tab and auth UI state | reset; Welcome shown, Back can't return | client |
+
+How each failure behaves:
+
+| Failure | Behaviour |
+|---|---|
+| offline at confirm | refused before any call ("You're offline"); nothing changes |
+| wrong password | stays on the password step with an error; account unchanged |
+| reauthentication network error | recoverable error with Retry |
+| function `recent-login-required` | back to the password step |
+| function `association` | `NotAllowed` message with the privacy contact; account unchanged |
+| function `unavailable` / `internal` | error with Retry; retrying is safe (idempotent) |
+| profile deleted, Auth delete failed | user still signed in; Retry completes step 2 (step 1 is a no-op) |
+| both deleted, answer lost | next attempt sees an invalid user, treated as `Deleted`, then local cleanup |
+| cache clear fails after deletion | blocking Retry, as for logout; the account is already gone |
+| user cancels before the function call (Cancel, or the Google picker dismissed) | nothing changes; the reauthentication step stays open |
+
+**Open questions** (add new ones here and in `CONTEXT.md`), with an owner where one is agreed:
+- **Blaze plan (owner: Franciszek, before #269 merges):** the README and decision 15 say the project runs on Blaze, but #285's description says it doesn't. Cloud Functions, so `deleteAccount` (#269, #270, #285), need Blaze with its budget alert. Check the Firebase console and settle it with the team.
+- **Groups of a deleted event or account (owner: Ayoub with #275 for events, Mohamed for `deleteAccount`):** deleting an event must also delete its `groups`, `groupMembers` and messages, and deleting an account must take its UID out of `memberUids` and delete its marker. Client-side deletion of nested messages doesn't scale; a function triggered by the deletion may be needed, which depends on Blaze.
+- **"I'm going" in the rules (owner: Ayoub, #244):** whether joining a group also requires an `attendees` document in the rules, or only in the app.
+- **Association co-organizers (owner: Sprint 5 PO, at Sprint 5 Planning):** see decision 17.
 - **Mapbox production account:** who adds billing, which usage alert applies, and when does a dedicated token replace the signup token? Mapbox bills separately from Google Cloud. Needed before release.
 - **Shared privacy notice (#103):** Mapbox receives map requests for the viewed area; Mehdi owns Profile → Privacy & data; the private deletion contact and final wording still need confirmation before release.
 - **Association members and event drafts:** Figma has them, but there is no data model yet. How does an association find and add a student as a member, and what can each role do? Drafts are not in the `Event` model.
+- **Association validation shared between stacks (#125, #127):** setup (#256) and Edit details (#248) would validate the same fields twice, with different website checks. Proposed: whichever merges first owns it, and the other reuses it. Lucas [answered](https://github.com/swent-polysocial/PolySocial/pull/256#issuecomment-6498630706) that #256's `AssociationValidation.kt` owns it and #248 reuses it; open until #248 confirms.
 - **Events without an end time:** `endTime` is optional, but check-in and Find my group only work during the event. Which time window applies when it is not set?
-- **Attendance schema/capacity (#121):** confirm `events/{eventId}/attendees/{uid}` and its fields before implementation. How can a student's registration atomically enforce capacity while other attendees and event writes remain organizer-only? Agree the transaction/rules design without widening private reads or organizer write access.
-- **Logout/reminders (#109, #123):** confirm account-scoped reminder cancellation and cache isolation before another account enters.
+- **Attendance capacity (#121):** the schema is decided (see the attendees row above). Refusing a full event atomically needs a counter on the event that a student may change by exactly ±1 with their own attendee document, which widens the organizer-only event update rule. The team decides whether to allow it before the second #121 PR.
+- **Logout/reminders (#109, #123):** confirm account-scoped reminder cancellation on logout and account deletion before another account enters; cache isolation is decided (#198, decision 15).
+- **Association account deletion (#201):** associations can't delete their own `users/{uid}` (#161), and the deletion flow refuses them with the privacy contact. Who deletes an association account, its `associations/{uid}` and its events, and how, is not decided.
 - **Year field values:** the profile step offers BA1–BA6 and MA1–MA4 under "Year" (as in Figma and #34), but these are EPFL semesters, and there is no option for exchange or PhD students. Rename to "Semester" and/or add options?
 
 ## 8. Backlog traceability
@@ -472,7 +564,7 @@ Every Scrum Board item mapped to the components it touches.
 | #16 Adding friends | — | Friends screen, FriendRepository, `username` | 🟦 |
 | #17 Meeting people by QR | — | QrScanner, QR payload parsing, FriendRepository | 🟦 |
 | #22 Automatic check-in | — | check-in policy, LocationService, QR fallback, GroupRepository | 🟦 |
-| #20 Find my group | — | group venue map, `groups/{id}/locations` | 🟦 |
+| #20 Find my group | — | group venue map, `events/{e}/groups/{g}/locations` | 🟦 |
 | #21 Event notification | — | `ReminderScheduler`, pure reminder time, WorkManager, local notifications | 🟩 S2 #120, #123 |
 | #103 Privacy notice | Profile | Privacy & data, full dated notice, unavailable actions | 🟩 S2 |
 | #106, #107 Google sign-in | Authentication | `AuthRepository.signInWithGoogle`, Credential Manager, entry ViewModels | 🟩 S2 |
