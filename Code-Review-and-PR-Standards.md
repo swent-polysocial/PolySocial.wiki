@@ -1,3 +1,4 @@
+<!-- Contributors: Claude (Opus 5.5, Anthropic) (the deploy line in Author's role, #310). -->
 ## Review checklist
 Every PR must satisfy **all** of the following before it can be merged:
 
@@ -18,3 +19,4 @@ Every PR must satisfy **all** of the following before it can be merged:
 ## Author's role
 - The author never merges their own PR without explicit approval from the reviewer.
 - The author responds to review comments within **24h** on working days.
+- After merging a PR that changes the Security Rules, the Firestore indexes or the Cloud Functions, the author deploys it from an up-to-date `main`, or asks a teammate to. Any team member can deploy; see [Deploying to Firebase](https://github.com/swent-polysocial/PolySocial#deploying-to-firebase) in the README.
