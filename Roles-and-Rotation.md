@@ -9,7 +9,6 @@
   - Presents the demo at the Sprint Review and collects coach feedback into the backlog.
 
 ## Rotation
-Sprints 4–10 are a proposal to confirm. Every pairing is unique, and nobody holds both roles in the same sprint.
 
 | Sprint | Scrum Master (SM) | Product Owner (PO) |
 |---|---|---|
