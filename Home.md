@@ -1,4 +1,5 @@
 <!-- Contributors: Mehdi (@mehdifddl), with OpenAI Codex assistance (M1 delivery links and verification, #138). -->
+<!-- Contributors: Franciszek Najda, with Claude (Opus 5.5, Anthropic) assistance (M2 delivery links, #355). -->
 
 Welcome to the PolySocial wiki!
 
@@ -33,6 +34,22 @@ Delivery deadline: **16 October 2026, 08:45 Europe/Zurich**. [Delivery checklist
 | Scrum process documents | Sprint 2 stand-up, team retrospective and individual retrospectives in Steve require confirmation by their human owners. |
 
 The APK run and the M1 snapshot commit are linked above. The remaining delivery checks still need completion before #138 can be closed. Project tools and the outstanding team-chat link are recorded on [Tooling](Tooling).
+
+## Milestone M2
+
+Delivery deadline: **13 November 2026, 08:45 Europe/Zurich**. [Delivery checklist and evidence: #355](https://github.com/swent-polysocial/PolySocial/issues/355). This section is being filled in: rows marked **pending** are completed on 12 November, once this Sprint's PRs are merged.
+
+| Deliverable | Link and status on 11 November |
+|---|---|
+| Figma | The [live file, page **M2**](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?node-id=123-467) is the M2 design and keeps evolving ahead of the code. **Pending:** the named version **M2** in the version history, once this Sprint's frames (#236 chat, #336 QR) are in. |
+| Architecture | [Architecture Diagram](Architecture-Diagram). **Pending:** mirrored again from `docs/Architecture-Diagram.md` on `main` once this Sprint's PRs are merged. |
+| Product and Sprint 6 backlogs | [Scrum Board](https://github.com/orgs/swent-polysocial/projects/1): the Product Backlog. **Pending:** the Sprint 6 backlog with assigned, tagged and estimated tasks (Sprint 6 PO: Mohamed). |
+| Code and CI | [Repository](https://github.com/swent-polysocial/PolySocial); latest [successful main run 42904184692](https://github.com/swent-polysocial/PolySocial/actions/runs/42904184692), commit `2325337`: checks, builds, unit tests, both instrumented-test shards and Sonar analysis passed. **Pending:** the run at the M2 delivery commit. |
+| Coverage and end-to-end tests | [SonarCloud main](https://sonarcloud.io/project/overview?id=swent-polysocial_PolySocial): quality gate OK; 99.4% line coverage when checked on 11 November. Two end-to-end tests run in CI: the student flow ([#199](https://github.com/swent-polysocial/PolySocial/pull/199)) and the organizer flow ([#268](https://github.com/swent-polysocial/PolySocial/pull/268)). |
+| APK | [**polysocial-apk** download](https://github.com/swent-polysocial/PolySocial/actions/runs/42904184692/artifacts/13804902131) from the run above (expires 17 November 2026). Sign in to GitHub, extract `app-debug.apk` and install it on Android 9 or newer; uninstall any older CI build first. Google sign-in doesn't work with the CI APK, whose signing key isn't registered in Firebase ([#137](https://github.com/swent-polysocial/PolySocial/issues/137)); sign in with an email account. **Pending:** the APK of the M2 delivery commit, also attached to the `M2` release (#340). |
+| Technical requirements | Public cloud service: Firebase (Authentication, Cloud Firestore, Cloud Functions). Phone sensor: GPS (distances on the Map and the Events distance filter). Authentication: EPFL email and Google sign-in for students, email sign-in for associations. |
+| M2 snapshot | **Pending:** the `M2` tag and release on the delivery commit (#340). |
+| Scrum process documents | **Pending:** Sprint 3 and Sprint 4 stand-ups, team retrospectives and individual retrospectives in Steve, each confirmed by its owner. |
 
 ## [Planning](Risk-Planning-and-API-Evaluation)
 
