@@ -1,3 +1,5 @@
+<!-- Contributors: Mehdi (@mehdifddl), with OpenAI Codex assistance (linked the student UX report, #240). -->
+
 **[Home](Home)**
 
 **[Team Agreement](Team-Agreement)**
@@ -16,3 +18,7 @@
 **Planning**
 
 - [Risk Planning & API Evaluation](Risk-Planning-and-API-Evaluation)
+
+**User experience**
+
+- [Student UX protocol and feedback](Student-UX-Test)
