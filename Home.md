@@ -1,5 +1,6 @@
 <!-- Contributors: Mehdi (@mehdifddl), with OpenAI Codex assistance (M1 delivery links and verification, #138). -->
 <!-- Contributors: Franciszek Najda, with Claude (Opus 5.5, Anthropic) assistance (M2 delivery links, #355). -->
+<!-- Contributors: OpenAI Codex (final M2 branch, CI and release links, APK installation and Steve status, #355). -->
 
 Welcome to the PolySocial wiki!
 
@@ -37,19 +38,20 @@ The APK run and the M1 snapshot commit are linked above. The remaining delivery 
 
 ## Milestone M2
 
-Delivery deadline: **13 November 2026, 08:45 Europe/Zurich**. [Delivery checklist and evidence: #355](https://github.com/swent-polysocial/PolySocial/issues/355). This section is being filled in: rows marked **pending** are completed by the deadline, once the last Sprint 5 PRs are merged.
+Delivery deadline **13 November 2026, 08:45 Europe/Zurich**. [Delivery checklist and evidence](https://github.com/swent-polysocial/PolySocial/issues/355).
 
-| Deliverable | Link and status on 12 November |
+| Deliverable | Link and status on 13 November |
 |---|---|
-| Figma | [App Mockup, version **M2**](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?version-id=2420714461856722284&node-id=130-657), saved in the file's version history for the milestone. The [live file, page **M2**](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?node-id=123-467) keeps evolving ahead of the code. |
-| Architecture | [Architecture Diagram](Architecture-Diagram), mirrored from [`docs/Architecture-Diagram.md`](https://github.com/swent-polysocial/PolySocial/blob/main/docs/Architecture-Diagram.md) on `main` at commit `3e41e264` (12 November, after [#387](https://github.com/swent-polysocial/PolySocial/pull/387)). It shows what is built and what Sprint 6 builds next (friends, QR check-in, chats). |
-| Product and Sprint 6 backlogs | [Scrum Board](https://github.com/orgs/swent-polysocial/projects/1): the Product Backlog, and the **Sprint 6** backlog (iteration starting 13 November, Sprint 6 PO: Mohamed): every task assigned, tagged with its epic and priority, and estimated. |
-| Code and CI | [Repository](https://github.com/swent-polysocial/PolySocial); latest [successful main run 43115505590](https://github.com/swent-polysocial/PolySocial/actions/runs/43115505590), commit `feca42ad`: checks, builds, unit tests, both instrumented-test shards and Sonar analysis passed. **Pending:** the run at the M2 delivery commit. |
-| Coverage and end-to-end tests | [SonarCloud main](https://sonarcloud.io/project/overview?id=swent-polysocial_PolySocial): quality gate OK; 99.4% line coverage (96.2% overall coverage) at `feca42ad`, checked on 12 November. Two end-to-end tests run in CI: the student flow ([#199](https://github.com/swent-polysocial/PolySocial/pull/199)) and the organizer flow ([#268](https://github.com/swent-polysocial/PolySocial/pull/268)). |
-| APK | [**polysocial-apk** download](https://github.com/swent-polysocial/PolySocial/actions/runs/43115505590/artifacts/13898023682) from the run above (expires 18 November 2026). Sign in to GitHub, extract `app-debug.apk` and install it on Android 9 or newer; uninstall any older CI build first. Google sign-in doesn't work with the CI APK, whose signing key isn't registered in Firebase ([#137](https://github.com/swent-polysocial/PolySocial/issues/137)); sign in with an email account. **Pending:** the APK of the M2 delivery commit, also attached to the `M2` release (#340). |
-| Technical requirements | Public cloud service: Firebase (Authentication, Cloud Firestore, Cloud Functions). Phone sensor: GPS (distances on the Map and the Events distance filter). Authentication: EPFL email and Google sign-in for students, email sign-in for associations. |
-| M2 snapshot | **Pending:** the `M2` tag and release on the delivery commit (#340). |
-| Scrum process documents | **Pending:** Sprint 3 and Sprint 4 stand-ups, team retrospectives and individual retrospectives in Steve, each confirmed by its owner. |
+| Figma | [App Mockup, version **M2**](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?version-id=2420714461856722284&node-id=130-657), saved in the file's version history. Anonymous access could not be confirmed during the delivery check. The [live file, page **M2**](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?node-id=123-467) keeps evolving ahead of the code. |
+| Architecture | The [Architecture Diagram](Architecture-Diagram) mirrors the [source at the M2 delivery commit](https://github.com/swent-polysocial/PolySocial/blob/0156035474f2ff8f85af388dd1b24d2e81bf194a/docs/Architecture-Diagram.md). |
+| Product and Sprint 6 backlogs | The [Scrum Board](https://github.com/orgs/swent-polysocial/projects/1) contains the Product Backlog and the **Sprint 6** backlog (iteration starting 13 November, Sprint 6 PO Mohamed). All 30 Sprint 6 tasks have an assignee, epic, priority and estimate. Access requires GitHub project permissions. |
+| Code and CI | [Successful main run 43350720589](https://github.com/swent-polysocial/PolySocial/actions/runs/43350720589) for commit [`0156035`](https://github.com/swent-polysocial/PolySocial/commit/0156035474f2ff8f85af388dd1b24d2e81bf194a). Checks, builds, unit tests, both instrumented-test shards and SonarCloud analysis passed. |
+| Coverage and end-to-end tests | [SonarCloud](https://sonarcloud.io/project/overview?id=swent-polysocial_PolySocial) reported a passing quality gate, **99.4% line coverage** and 96.1% overall coverage at the delivery commit. CI runs the [student flow (#199)](https://github.com/swent-polysocial/PolySocial/pull/199) and the [organizer flow (#268)](https://github.com/swent-polysocial/PolySocial/pull/268). |
+| APK | [**Download polysocial-M2-debug.apk**](https://github.com/swent-polysocial/PolySocial/releases/download/M2/polysocial-M2-debug.apk) from the [Milestone 2 release](https://github.com/swent-polysocial/PolySocial/releases/tag/M2). Open the APK directly on Android 9 or newer. This is the verified [CI artifact](https://github.com/swent-polysocial/PolySocial/actions/runs/43350720589/artifacts/14005297493), signed with the team's shared CI key. If M1 or another build signed with a different key is installed, uninstall it once before installing M2. Uninstalling removes local app data. Future builds signed with the shared key can install as updates. |
+| Technical requirements | Firebase provides Authentication, Cloud Firestore and Cloud Functions. The app uses GPS for distances on the Map and in the Events distance filter. Students can sign in with EPFL email or Google, and associations sign in with email. |
+| M2 snapshot | The [M2 branch](https://github.com/swent-polysocial/PolySocial/tree/refs/heads/M2) and [M2 tag and release](https://github.com/swent-polysocial/PolySocial/releases/tag/M2) both point to the commit used to build the APK. |
+| Scrum process documents | Sprint 3 and Sprint 4 stand-ups, team retrospectives and individual retrospectives were submitted in Steve. |
+| User experience | The [student UX report](Student-UX-Test) records feedback from five students outside the team on the previous sprint's build. |
 
 ## [Planning](Risk-Planning-and-API-Evaluation)
 
