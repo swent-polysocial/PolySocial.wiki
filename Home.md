@@ -1,6 +1,6 @@
 <!-- Contributors: Mehdi (@mehdifddl), with OpenAI Codex assistance (M1 delivery links and verification, #138). -->
 <!-- Contributors: Franciszek Najda, with Claude (Opus 5.5, Anthropic) assistance (M2 delivery links, #355). -->
-<!-- Contributors: OpenAI Codex (final M2 branch, CI and release links, APK installation and Steve status, #355). -->
+<!-- Contributors: OpenAI Codex (final M2 branch, CI and release links, APK installation, Steve status and live M2 Figma link, #355). -->
 
 Welcome to the PolySocial wiki!
 
@@ -42,7 +42,7 @@ Delivery deadline **13 November 2026, 08:45 Europe/Zurich**. [Delivery checklist
 
 | Deliverable | Link and status on 13 November |
 |---|---|
-| Figma | [App Mockup, version **M2**](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?version-id=2420714461856722284&node-id=130-657), saved in the file's version history. Anonymous access could not be confirmed during the delivery check. The [live file, page **M2**](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?node-id=123-467) keeps evolving ahead of the code. |
+| Figma | [**Latest M2 design**](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?node-id=123-467) opens the live M2 page in App Mockup. The [saved M2 version](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?version-id=2420714461856722284&node-id=130-657) records the delivery snapshot. Anonymous access to the saved version is unverified. |
 | Architecture | The [Architecture Diagram](Architecture-Diagram) mirrors the [source at the M2 delivery commit](https://github.com/swent-polysocial/PolySocial/blob/0156035474f2ff8f85af388dd1b24d2e81bf194a/docs/Architecture-Diagram.md). |
 | Product and Sprint 6 backlogs | The [Scrum Board](https://github.com/orgs/swent-polysocial/projects/1) contains the Product Backlog and the **Sprint 6** backlog (iteration starting 13 November, Sprint 6 PO Mohamed). All 30 Sprint 6 tasks have an assignee, epic, priority and estimate. Access requires GitHub project permissions. |
 | Code and CI | [Successful main run 43350720589](https://github.com/swent-polysocial/PolySocial/actions/runs/43350720589) for commit [`0156035`](https://github.com/swent-polysocial/PolySocial/commit/0156035474f2ff8f85af388dd1b24d2e81bf194a). Checks, builds, unit tests, both instrumented-test shards and SonarCloud analysis passed. |
