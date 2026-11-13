@@ -50,7 +50,7 @@ Delivery deadline **13 November 2026, 08:45 Europe/Zurich**. [Delivery checklist
 | APK | [**Download polysocial-M2-debug.apk**](https://github.com/swent-polysocial/PolySocial/releases/download/M2/polysocial-M2-debug.apk) from the [Milestone 2 release](https://github.com/swent-polysocial/PolySocial/releases/tag/M2). Open the APK directly on Android 9 or newer. This is the verified [CI artifact](https://github.com/swent-polysocial/PolySocial/actions/runs/43350720589/artifacts/14005297493), signed with the team's shared CI key. If M1 or another build signed with a different key is installed, uninstall it once before installing M2. Uninstalling removes local app data. Future builds signed with the shared key can install as updates. |
 | Technical requirements | Firebase provides Authentication, Cloud Firestore and Cloud Functions. The app uses GPS for distances on the Map and in the Events distance filter. Students can sign in with EPFL email or Google, and associations sign in with email. |
 | M2 snapshot | The [M2 branch](https://github.com/swent-polysocial/PolySocial/tree/refs/heads/M2) and [M2 tag and release](https://github.com/swent-polysocial/PolySocial/releases/tag/M2) both point to the commit used to build the APK. |
-| Scrum process documents | Sprint 3 and Sprint 4 stand-ups, team retrospectives and individual retrospectives were submitted in Steve. |
+| Scrum process documents | Sprint 3, 4 and 5 stand-ups, team retrospectives and individual retrospectives were submitted in Steve. |
 | User experience | The [student UX report](Student-UX-Test) records feedback from five students outside the team on the previous sprint's build. |
 
 ## [Planning](Risk-Planning-and-API-Evaluation)
