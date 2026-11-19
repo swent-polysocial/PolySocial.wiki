@@ -14,7 +14,7 @@
 |---|---|---|
 | Sprint 1 | Konstantinos | Ayoub |
 | Sprint 2 | Mohamed | Lucas |
-| Sprint 3 | Mehdi | Franciszek |
+| Sprint 3 | Mehdi (Lucas for the meeting) | Franciszek |
 | Sprint 4 | Ayoub | Mehdi |
 | Sprint 5 | Lucas | Konstantinos |
 | Sprint 6 | Franciszek | Mohamed |
