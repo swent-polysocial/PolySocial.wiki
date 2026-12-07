@@ -1,4 +1,4 @@
-<!-- Contributors: Mehdi (@mehdifddl), with OpenAI Codex assistance (linked the student UX report, #240). -->
+<!-- Contributors: Mehdi (@mehdifddl), with OpenAI Codex assistance (linked the student UX report, #240); Claude -->
 
 **[Home](Home)**
 
@@ -10,6 +10,8 @@
 4. [Time Budget & Availability](Time-Budget-and-Availability)
 5. [Tooling](Tooling)
 6. [Roles & Rotation](Roles-and-Rotation)
+
+**[Agentic Workflow](Agentic-Workflow)**
 
 **Architecture**
 

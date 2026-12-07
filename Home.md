@@ -15,9 +15,22 @@ How the team works. This is a living document: update the relevant page whenever
 5. [Tooling](Tooling): where things live, estimation
 6. [Roles & Rotation](Roles-and-Rotation): Scrum Master and Product Owner responsibilities, rotation plan
 
+## [Agentic Workflow](Agentic-Workflow)
+
+- [Agentic Workflow](Agentic-Workflow): how the team develops with AI coding agents: the agent files, the workflow, what agents never do, and how AI work is acknowledged, reviewed and owned
+
 ## [Architecture](Architecture-Diagram)
 
 - [Architecture Diagram](Architecture-Diagram): layers, navigation, feature slices, data model, Security Rules and design decisions
+
+The repository's deep-dive docs explain the hard parts in more detail:
+
+- [App behavior](https://github.com/swent-polysocial/PolySocial/blob/main/docs/App-behavior.md): the privacy notice, the one-off location on the Map, and startup routing with email verification
+- [Groups, chat and account deletion](https://github.com/swent-polysocial/PolySocial/blob/main/docs/Group-Chat-Deletion.md): what deleting an account, cancelling an event or emptying a group does to groups and chat messages, what is kept, and the deploy order
+- [Association review](https://github.com/swent-polysocial/PolySocial/blob/main/docs/Association-Review.md): how a PolySocial admin verifies, declines or revokes an association in the Firebase console, and what each account can access
+- [Student UX test](https://github.com/swent-polysocial/PolySocial/blob/main/docs/Student-UX-Test.md): the test protocol and the feedback of five students outside the team (also on this wiki as [Student UX protocol and feedback](Student-UX-Test))
+- [Privacy screen assets](https://github.com/swent-polysocial/PolySocial/blob/main/docs/Privacy-assets.md): the Figma assets the Privacy & data screen uses, and how they are credited
+- [Traps in `CONTEXT.md`](https://github.com/swent-polysocial/PolySocial/blob/main/CONTEXT.md#traps): non-obvious pitfalls in the Security Rules, sessions, Compose, tests, CI and the map
 
 ## Milestone M1
 
