@@ -4,8 +4,8 @@ Sprints last one week, from Friday to Friday.
 |---|---|---|---|
 | Stand-up | Wednesday, 11:00–11:15 | Top of BC | 15 min |
 | Sprint Review (with coaches) | Friday, 9:00–10:30 | CO 017 | 90 min |
-| Sprint Retrospective | Friday, 10:30–11:00 | TODO | 30 min |
-| Sprint Planning | Friday, 11:00–12:00 | TODO | 60 min |
+| Sprint Retrospective | Friday, 10:30–11:00 | Terrasse BC | 30 min |
+| Sprint Planning | Friday, 11:00–12:00 | Terrasse BC | 60 min |
 
 - **Stand-up format**: 3 questions (What did you do? What will you do? Any blockers?). Blockers are discussed after the stand-up with only the people concerned.
 - **Retrospective output**: at least one concrete action item, assigned to someone, reviewed at the next retro.
