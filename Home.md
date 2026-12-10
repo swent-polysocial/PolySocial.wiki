@@ -1,6 +1,7 @@
 <!-- Contributors: Mehdi (@mehdifddl), with OpenAI Codex assistance (M1 delivery links and verification, #138). -->
 <!-- Contributors: Franciszek Najda, with Claude (Opus 5.5, Anthropic) assistance (M2 delivery links, #355). -->
 <!-- Contributors: OpenAI Codex (final M2 branch, CI and release links, APK installation, Steve status and live M2 Figma link, #355). -->
+<!-- Contributors: Claude (Opus 5.5, Anthropic) (the M3 delivery links, release and checks); Konstantinos Perdikeas (directed, checked and owns them). -->
 
 Welcome to the PolySocial wiki!
 
@@ -65,6 +66,22 @@ Delivery deadline **13 November 2026, 08:45 Europe/Zurich**. [Delivery checklist
 | M2 snapshot | The [M2 branch](https://github.com/swent-polysocial/PolySocial/tree/refs/heads/M2) and [M2 tag and release](https://github.com/swent-polysocial/PolySocial/releases/tag/M2) both point to the commit used to build the APK. |
 | Scrum process documents | Sprint 3, 4 and 5 stand-ups, team retrospectives and individual retrospectives were submitted in Steve. |
 | User experience | The [student UX report](Student-UX-Test) records feedback from five students outside the team on the previous sprint's build. |
+
+## Milestone M3
+
+Delivery deadline **11 December 2026, 08:45 Europe/Zurich**.
+
+| Deliverable | Link and status on 10 December |
+|---|---|
+| Figma | [App Mockup, page **M3**](https://www.figma.com/design/7Gt7tmy1ikpNyNBh1P6QdY/App-Mockup?node-id=1930-1634), linked from the README and [Tooling](Tooling). |
+| Architecture | The [Architecture Diagram](Architecture-Diagram) mirrors [`docs/Architecture-Diagram.md`](https://github.com/swent-polysocial/PolySocial/blob/main/docs/Architecture-Diagram.md) on `main`, and its overview image is in the [README](https://github.com/swent-polysocial/PolySocial#architecture). |
+| Documentation | The [README](https://github.com/swent-polysocial/PolySocial#readme) covers the architecture and key components, setup, testing, deploys and contribution. [`AGENTS.md`](https://github.com/swent-polysocial/PolySocial/blob/main/AGENTS.md) sets the coding standards, the architecture rules, the build and test commands and the agent workflow. [`CONTEXT.md`](https://github.com/swent-polysocial/PolySocial/blob/main/CONTEXT.md) holds the decisions in force and the traps, [`MODULARITY.md`](https://github.com/swent-polysocial/PolySocial/blob/main/MODULARITY.md) explains how to reuse code, and the [Agentic Workflow](Agentic-Workflow) page shows how these files fit together. The deep dives are listed under [Architecture](#architecture) above. |
+| Code and CI | [Successful main run 48570191819](https://github.com/swent-polysocial/PolySocial/actions/runs/48570191819) for commit [`2376ffc`](https://github.com/swent-polysocial/PolySocial/commit/2376ffca9d3097c43c9c3b485ba20a9749b55694). Checks, rules tests, builds, unit tests, both instrumented-test shards (inside the Firebase emulators) and SonarCloud analysis passed. |
+| Coverage and quality | [SonarCloud](https://sonarcloud.io/project/overview?id=swent-polysocial_PolySocial) at that commit: quality gate passed, **0 open issues**, 0 security hotspots to review, 0% duplication, **99.4% line coverage**, 88.9% branch coverage and 95.8% overall coverage. |
+| End-to-end tests | Six in [`androidTest/.../endtoend`](https://github.com/swent-polysocial/PolySocial/tree/main/app/src/androidTest/java/com/polysocial/endtoend), all run by CI, covering both epics: the student flow (#136), an organizer managing an event (#239), finding a group and chatting (#380), a friend chat (#434), registered events offline (#379) and checking in to open the event album (#426). An integration test also runs registration, check-in and the album through the real repositories and Security Rules on the emulators ([#655](https://github.com/swent-polysocial/PolySocial/pull/655)). |
+| APK | [**Download polysocial-M3-debug.apk**](https://github.com/swent-polysocial/PolySocial/releases/download/M3/polysocial-M3-debug.apk) from the [Milestone 3 release](https://github.com/swent-polysocial/PolySocial/releases/tag/M3). It is the CI artifact of the run above, signed with the team's shared CI key, so it installs as an update over M2. Android 9 or newer. |
+| Technical requirements | Firebase Authentication (EPFL email or EPFL Google account for students, any email for associations), Cloud Firestore, Cloud Storage (album and profile photos) and Cloud Functions. Sensors: the camera (scanning QR codes to add friends and to check in) and GPS (one-off reads for distances and the location check-in). Offline: Firestore's cache keeps loaded events, registered events, their schedule and reminders available. |
+| M3 snapshot | The [M3 branch](https://github.com/swent-polysocial/PolySocial/tree/refs/heads/M3) and [M3 tag and release](https://github.com/swent-polysocial/PolySocial/releases/tag/M3) both point to the commit used to build the APK. |
 
 ## [Planning](Risk-Planning-and-API-Evaluation)
 

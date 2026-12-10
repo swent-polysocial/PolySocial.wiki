@@ -1,6 +1,7 @@
 <!-- Contributors: Claude -->
+<!-- Contributors: Claude (Opus 5.5, Anthropic) (the agents credited and the pipeline for harder tasks, M3); Konstantinos Perdikeas (directed, reviewed and owns it). -->
 
-How the team develops PolySocial with AI coding agents. The rules live in the repository, where they are reviewed in PRs like code; this page summarizes them and links to them. The contributor headers in the repository credit two agents so far: Claude and OpenAI Codex.
+How the team develops PolySocial with AI coding agents. The rules live in the repository, where they are reviewed in PRs like code; this page summarizes them and links to them. The contributor headers in the repository credit three agents so far: Claude, OpenAI Codex and, for a few files, Google's Gemini.
 
 ## The agent files
 
@@ -25,6 +26,18 @@ Before changing anything, an agent also reads the [README](https://github.com/sw
 5. **Pull request.** Open or update the PR with the required description. Review, approval and the merge stay with the team.
 
 When the issue, the rules or a teammate leave something unclear, the agent stops and asks, with the options it sees and its recommendation, instead of guessing ([When blocked or unsure](https://github.com/swent-polysocial/PolySocial/blob/main/AGENTS.md#when-blocked-or-unsure)).
+
+## The pipeline for harder tasks
+
+For a task that is hard to get right (rules, concurrency, several features at once), the author runs a longer pipeline on top of the workflow above. It was used for the event album and adding photos, for example (#426, #388):
+
+1. **Tests first.** The agent writes the failing tests from the acceptance criteria and the edge cases (expiry, races, offline, a modified client) before the code. The author approves the plan before any code is written.
+2. **Mutation-checked tests.** For each behavior, the agent breaks the code on purpose (removes a check, swaps a condition) and confirms a test fails, then restores it. A test that still passes is fixed or replaced, so every test catches a real bug.
+3. **A fresh testing agent.** A new agent session, with none of the author's context, reads the change and its tests and looks for missing cases and weak assertions.
+4. **A fresh reviewer agent.** Another new session reviews the full diff with the [code-review skill](https://github.com/swent-polysocial/PolySocial/blob/main/.github/skills/code-review/SKILL.md), as a teammate would.
+5. **The teammate's review.** The PR then goes through the normal human review. The agents' reviews never replace it.
+
+Simple tasks skip steps 3 and 4. CI runs the full checks anyway, so slow local runs that CI repeats are skipped there too.
 
 ## What agents never do
 
