@@ -19,4 +19,4 @@ Every PR must satisfy **all** of the following before it can be merged:
 ## Author's role
 - The author never merges their own PR without explicit approval from the reviewer.
 - The author responds to review comments within **24h** on working days.
-- After merging a PR that changes the Security Rules, the Firestore indexes or the Cloud Functions, the author deploys it from an up-to-date `main`, or asks a teammate to. Any team member can deploy; see [Deploying to Firebase](https://github.com/swent-polysocial/PolySocial#deploying-to-firebase) in the README.
+- After merging a PR that changes the Security Rules, the Firestore indexes or the Cloud Functions, the author deploys it from an up-to-date `main`, or asks a teammate to. Any team member can deploy; see [Deploying to Firebase](https://github.com/swent-polysocial/PolySocial/blob/main/docs/Operations.md#deploying-to-firebase) in `docs/Operations.md`.

@@ -13,7 +13,7 @@ How the team develops PolySocial with AI coding agents. The rules live in the re
 | [`.github/skills/code-review/SKILL.md`](https://github.com/swent-polysocial/PolySocial/blob/main/.github/skills/code-review/SKILL.md) | The code-review skill: a checklist for reviewing a PR or a local diff against `AGENTS.md` and the [Team Agreement](Team-Agreement), with comments marked `Important`, `Question` or `Nitpick`. It never approves, requests changes or merges. |
 | [`.github/pull_request_template.md`](https://github.com/swent-polysocial/PolySocial/blob/main/.github/pull_request_template.md) | The PR description every PR fills in, including the Reuse note and the review checklist. |
 
-Before changing anything, an agent also reads the [README](https://github.com/swent-polysocial/PolySocial#readme) (setup, commands, deploys), the issue, this wiki (in particular the [Team Agreement](Team-Agreement), where the team's process decisions live), `MODULARITY.md` and the code near the change. `CONTEXT.md` points to the [Architecture Diagram](Architecture-Diagram) for the design.
+Before changing anything, an agent also reads the [README](https://github.com/swent-polysocial/PolySocial#readme) (the app and a short setup), [`docs/Operations.md`](https://github.com/swent-polysocial/PolySocial/blob/main/docs/Operations.md) (full setup, tests, deploys), the issue, this wiki (in particular the [Team Agreement](Team-Agreement), where the team's process decisions live), `MODULARITY.md` and the code near the change. `CONTEXT.md` points to the [Architecture Diagram](Architecture-Diagram) for the design.
 
 ## The workflow
 
